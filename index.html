@@ -449,6 +449,15 @@ details p{padding:0 18px 18px;color:var(--suave)}
     if(h.indexOf(de)>-1)a.setAttribute('href',h.replace(de,para));
   });
 })();
+/* Pixel da Meta: registra "Contact" quando alguém vai para o WhatsApp
+   (qualquer botão wa.me ou o formulário), com a origem da visita. */
+window.aromaContato=function(){
+  if(typeof fbq==='function')fbq('track','Contact',{origem:window.aromaOrigem||'direto'});
+};
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+  if(a)window.aromaContato();
+});
 (function(){
   var b=document.querySelector('.menu-btn'),n=document.getElementById('menu');
   function fechar(){n.classList.remove('aberto');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu');}
@@ -469,6 +478,7 @@ details p{padding:0 18px 18px;color:var(--suave)}
     if(v('fragrancia'))l.push('Fragrância: '+v('fragrancia'));
     if(v('quantidade'))l.push('Quantidade: '+v('quantidade'));
     if(v('mensagem'))l.push('Mensagem: '+v('mensagem'));
+    window.aromaContato();
     window.open('https://wa.me/5511972307467?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
   });
 })();
