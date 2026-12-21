@@ -191,6 +191,7 @@ function initForm() {
       return;
     }
 
+    trackWhatsAppContact();
     openUrl(whatsappUrl(message));
     showToast('Abrindo o WhatsApp com a mensagem pronta…');
   });
@@ -201,6 +202,19 @@ function initForm() {
   });
 }
 
+/* ---------- Rastreamento de conversão (clique no WhatsApp) ----------
+   Sem isso o Pixel só registra PageView: o Meta Ads não sabe quem
+   tentou comprar, só quem visitou a página. */
+function trackWhatsAppContact() {
+  if (typeof fbq === 'function') fbq('track', 'Contact');
+}
+
+function initConversionTracking() {
+  $$('a[href*="wa.me"]').forEach((link) => {
+    link.addEventListener('click', trackWhatsAppContact);
+  });
+}
+
 function init() {
   initWhatsAppLinks();
   initYear();
@@ -208,6 +222,7 @@ function init() {
   initHeader();
   initReveal();
   initForm();
+  initConversionTracking();
 }
 
 if (document.readyState === 'loading') {
