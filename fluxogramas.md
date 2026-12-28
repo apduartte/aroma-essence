@@ -17,7 +17,7 @@ flowchart TD
     H -->|Botão flutuante, faixa ou menu| I
     H -->|Formulário de contato| J[JavaScript monta a mensagem<br/>nome, interesse, fragrância,<br/>quantidade e observações]
     J --> I
-    I --> K(["WhatsApp (11) 97230-7467<br/>atendimento e confirmação do pedido"])
+    I --> K(["WhatsApp (11) 93024-8429<br/>atendimento e confirmação do pedido"])
 
     classDef marca fill:#e9e1f5,stroke:#8f70c0,color:#16285c
     classDef pagina fill:#dbe6fb,stroke:#2a4a9b,color:#16285c

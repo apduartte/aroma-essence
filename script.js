@@ -6,7 +6,7 @@
    (DDI + DDD + número, somente dígitos).
    ========================================================== */
 const CONFIG = {
-  whatsappNumber: '5511972307467',
+  whatsappNumber: '5511930248429',
   defaultMessage: 'Olá! Gostaria de fazer um pedido.',
 };
 
